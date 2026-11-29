@@ -1,0 +1,241 @@
+{
+  "version": 2,
+  "id": "ariadnes-thread",
+  "title": "Ariadne’s Thread",
+  "corridorImage": "./images/passage.svg",
+  "floors": [
+    {
+      "id": "knossos",
+      "name": "Beneath Knossos",
+      "size": [
+        12,
+        11
+      ],
+      "ingress": "gate",
+      "tiles": [
+        {
+          "id": "gate",
+          "name": "Bronze Gate",
+          "kind": "room",
+          "bounds": [
+            4,
+            8,
+            4,
+            3
+          ],
+          "description": "Late sunlight catches on a bronze gate propped open with a wedge. A red cord is knotted to the gate ring, with a full spindle resting on the sill. Beyond the gate, one passage leads into the hill.",
+          "image": "./images/gate.svg",
+          "imageAlt": "An open bronze gate with red thread tied to its ring"
+        },
+        {
+          "id": "entry",
+          "name": "Entry Passage",
+          "kind": "corridor",
+          "bounds": [
+            5,
+            6,
+            2,
+            2
+          ],
+          "description": "The courtyard falls quiet behind you. Your own footsteps come back twice, the second echo slightly off the beat."
+        },
+        {
+          "id": "court",
+          "name": "Court of the Double Axe",
+          "kind": "room",
+          "bounds": [
+            4,
+            4,
+            4,
+            2
+          ],
+          "description": "Two bronze axes hang above a dry basin. The west passage smells of lamp oil. A faint draft stirs the soot at the east opening.",
+          "image": "./images/court.svg",
+          "imageAlt": "Two bronze double axes above a stone basin"
+        },
+        {
+          "id": "west",
+          "name": "Oil Passage",
+          "kind": "corridor",
+          "bounds": [
+            2,
+            4,
+            2,
+            2
+          ],
+          "description": "Oil has soaked the base of the wall. A line of small round sherds crunches underfoot."
+        },
+        {
+          "id": "east",
+          "name": "Draft Passage",
+          "kind": "corridor",
+          "bounds": [
+            8,
+            4,
+            2,
+            2
+          ],
+          "description": "Cold air runs along the floor. Somebody has nicked an arrow into the threshold, pointing back toward the court."
+        },
+        {
+          "id": "jars",
+          "name": "Jar Gallery",
+          "kind": "room",
+          "bounds": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "description": "Storage jars taller than a child stand in wall niches. One is broken open. Clean water drips into its surviving half, and a narrow walk runs north behind the jars.",
+          "image": "./images/jars.svg",
+          "imageAlt": "Tall clay storage jars in a row of stone niches"
+        },
+        {
+          "id": "fresco",
+          "name": "Bull Fresco",
+          "kind": "room",
+          "bounds": [
+            10,
+            2,
+            2,
+            4
+          ],
+          "description": "A painted acrobat vaults a bull’s horns. A long scrape crosses the wall at shoulder height and carries on toward the north passage.",
+          "image": "./images/fresco.svg",
+          "imageAlt": "A painted acrobat arches over a bull on cracked plaster"
+        },
+        {
+          "id": "west-turn",
+          "name": "Jar Walk",
+          "kind": "corridor",
+          "bounds": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "description": "The wall bends east. One jar has rolled here and lodged in a corner. It rocks when you brush past."
+        },
+        {
+          "id": "east-turn",
+          "name": "Echo Walk",
+          "kind": "corridor",
+          "bounds": [
+            8,
+            0,
+            4,
+            2
+          ],
+          "description": "A stone knocked loose here would tumble down a stair. From ahead comes a short breath of air that smells of wet rock."
+        },
+        {
+          "id": "upper-stair",
+          "name": "Stair to the Deep",
+          "kind": "corridor",
+          "bounds": [
+            4,
+            0,
+            4,
+            2
+          ],
+          "description": "The two walks join at a steep stair. An iron ring is set into the first tread. From below comes the sound of stone dragged across stone.",
+          "image": "./images/stair.svg",
+          "imageAlt": "Steep stone steps vanish beyond an iron ring",
+          "links": [
+            "lower-stair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "name": "The Deep Labyrinth",
+      "size": [
+        12,
+        9
+      ],
+      "ingress": "lower-stair",
+      "tiles": [
+        {
+          "id": "lower-stair",
+          "name": "Foot of the Stair",
+          "kind": "corridor",
+          "bounds": [
+            4,
+            7,
+            4,
+            2
+          ],
+          "description": "The last step is wet. From here you can still see a little light up the stair.",
+          "image": "./images/stair.svg",
+          "imageAlt": "A steep stone staircase between dark walls"
+        },
+        {
+          "id": "water",
+          "name": "Cistern",
+          "kind": "room",
+          "bounds": [
+            3,
+            4,
+            6,
+            3
+          ],
+          "description": "Drops fall into a black pool. A dry ledge skirts the water. Broad prints cross the ledge toward the far doorway, with one heel dragging through the mud.",
+          "image": "./images/water.svg",
+          "imageAlt": "A still black cistern beneath a round shaft of light"
+        },
+        {
+          "id": "narrow",
+          "name": "Horn Passage",
+          "kind": "corridor",
+          "bounds": [
+            5,
+            2,
+            2,
+            2
+          ],
+          "description": "Both walls are scored at the same height. Between the grooves, polished patches catch your light."
+        },
+        {
+          "id": "lair",
+          "name": "Minotaur’s Chamber",
+          "kind": "room",
+          "bounds": [
+            3,
+            0,
+            6,
+            2
+          ],
+          "description": "A broken bronze door lies across the floor. Behind it, someone has arranged a cup, a stool, and a blanket with almost tender care. A heavy shape shifts just beyond the light.",
+          "image": "./images/lair.svg",
+          "imageAlt": "A horned silhouette watches from behind a fallen bronze door"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "party",
+      "name": "Party",
+      "type": "party",
+      "tile": "gate",
+      "description": "The explorers start at the open gate below Knossos."
+    },
+    {
+      "id": "thread",
+      "name": "Ariadne’s Thread",
+      "type": "pin",
+      "tile": "gate",
+      "fixed": true,
+      "description": "A red cord tied to the gate ring. Place pins at the turns to record where you carry it."
+    },
+    {
+      "id": "minotaur",
+      "name": "The Minotaur",
+      "type": "monster",
+      "tile": "lair",
+      "description": "The keeper of the maze. Play its intentions at the table."
+    }
+  ]
+}

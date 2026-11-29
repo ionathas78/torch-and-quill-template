@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ariadne’s Thread · Torch &amp; Quill</title>
+  <style>
+    body { background: #241a24; color: #f5e6d5; font: 1.1rem/1.6 Georgia, serif; margin: 0; }
+    main { box-sizing: border-box; max-width: 45rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem) 3rem; }
+    img { display: block; width: 100%; height: auto; border-radius: .3rem; }
+    h1 { font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.1; margin-block: .7em .2em; }
+    a { color: #ffd49d; }
+    .launch { display: inline-block; padding: .6rem 1rem; color: #271c24; background: #e9ae72; border-radius: .25rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="./images/gate.svg" width="480" height="320" alt="A red thread tied to the ring of an open bronze gate">
+    <h1>Ariadne’s Thread</h1>
+    <p>Beneath Knossos, Ariadne has tied a red cord to the gate. Take the spindle. The king’s men will be back at dusk.</p>
+    <a class="launch" id="launch" href="https://ionathas78.github.io/torch-and-quill-display/">Open GM display</a>
+    <p><a href="./adventure.json">Adventure manifest</a></p>
+  </main>
+  <script>
+    const launch = document.getElementById("launch");
+    const display = new URL(launch.href);
+    display.searchParams.set("adventure", new URL("./adventure.json", location.href).href);
+    launch.href = display.href;
+  </script>
+</body>
+</html>
