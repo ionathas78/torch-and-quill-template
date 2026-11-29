@@ -20,6 +20,8 @@ Drop pins at the turns as the party carries the spool. On the way back, let the 
 
 </details>
 
+The upper floor has a 20% wandering-monster chance and a sample table. Right-click or hold an explored tile and choose **Check for wandering monsters**. Set `wanderingMonsters.chance` and optional `wanderingMonsters.table` on a floor to author your own results.
+
 ## Make an adventure
 
 1. Use **Use this template** on GitHub and give the new repo a name.

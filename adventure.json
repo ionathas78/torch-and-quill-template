@@ -17,6 +17,14 @@
     {
       "id": "knossos",
       "name": "Beneath Knossos",
+      "wanderingMonsters": {
+        "chance": 20,
+        "table": [
+          {"name": "Palace Patrol","description": "Two palace guards carrying lamps sweep the galleries.","weight": 2},
+          {"name": "Labyrinth Stray","description": "A gaunt hound follows the scent of the party’s provisions."},
+          {"name": "Only an echo","description": "The sound fades down an empty passage.","noEncounter": true}
+        ]
+      },
       "size": [
         12,
         11
