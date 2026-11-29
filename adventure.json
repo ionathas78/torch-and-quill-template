@@ -25,7 +25,8 @@
           ],
           "description": "Late sunlight catches on a bronze gate propped open with a wedge. A red cord is knotted to the gate ring, with a full spindle resting on the sill. Beyond the gate, one passage leads into the hill.",
           "image": "./images/gate.svg",
-          "imageAlt": "An open bronze gate with red thread tied to its ring"
+          "imageAlt": "An open bronze gate with red thread tied to its ring",
+          "gmNotes": "Ariadne asks the party to find the missing prisoner and return before dusk. Give them the spindle before they descend."
         },
         {
           "id": "entry",
@@ -89,7 +90,8 @@
           ],
           "description": "Storage jars taller than a child stand in wall niches. One is broken open. Clean water drips into its surviving half, and a narrow walk runs north behind the jars.",
           "image": "./images/jars.svg",
-          "imageAlt": "Tall clay storage jars in a row of stone niches"
+          "imageAlt": "Tall clay storage jars in a row of stone niches",
+          "gmNotes": "Treasure. The intact jar nearest the north walk holds three bronze rings and a silver seal wrapped in linen. The broken jar holds clean water."
         },
         {
           "id": "fresco",
@@ -195,7 +197,8 @@
           ],
           "description": "Drops fall into a black pool. A dry ledge skirts the water. Broad prints cross the ledge toward the far doorway, with one heel dragging through the mud.",
           "image": "./images/water.svg",
-          "imageAlt": "A still black cistern beneath a round shaft of light"
+          "imageAlt": "A still black cistern beneath a round shaft of light",
+          "gmNotes": "Keyed encounter. The missing prisoner is crouched on the dry ledge. They will follow an escort, but ask the party to pause and listen before crossing the upper hall."
         },
         {
           "id": "narrow",
@@ -256,7 +259,8 @@
       "name": "Party",
       "type": "party",
       "tile": "gate",
-      "description": "The explorers start at the open gate below Knossos."
+      "description": "The explorers start at the open gate below Knossos.",
+      "gmNotes": "The party starts with Ariadne’s spindle. A pin at each turn can record the route back to the Bronze Gate."
     },
     {
       "id": "thread",
@@ -271,7 +275,8 @@
       "name": "The Minotaur",
       "type": "monster",
       "tile": "lair",
-      "description": "The keeper of the maze. Play its intentions at the table."
+      "description": "The keeper of the maze. Play its intentions at the table.",
+      "gmNotes": "Population. One Minotaur lives here. It can be bargained with and asks for a way out of Knossos.\n\nIf the Bronze Horn sounds, it waits just inside the doorway to see who comes."
     },
     {
       "id": "bronze-horn",
@@ -281,6 +286,14 @@
       "description": "A hidden bronze horn is rigged to sound through the lower galleries.",
       "trigger": "Crossing the polished threshold sounds the horn and warns the Minotaur.",
       "trapState": "armed"
+    },
+    {
+      "id": "cistern-key",
+      "name": "Cistern Encounter",
+      "type": "room",
+      "tile": "water",
+      "description": "A keyed location on the dry side of the cistern.",
+      "gmNotes": "The prisoner has wedged a bronze cup under the ledge to catch drips. If the party calls out softly, the prisoner answers by tapping it twice."
     }
   ],
   "secrets": [

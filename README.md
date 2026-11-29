@@ -15,6 +15,7 @@ Drop pins at the turns as the party carries the spool. On the way back, let the 
 
 - In **Jar Walk**, long-press or right-click the explored tile and reveal the **Pivoting Jar Screen**. The hidden door opens onto the Oil Recess, which also has an ordinary entrance from the Oil Passage.
 - In the **Cistern**, reveal the **Cistern Drain** to uncover a hidden route to the Minotaur’s Chamber. The ordinary route through Horn Passage stays available. Even after exploring both ends, only the entrance used to reveal the secret appears as Fog.
+- The **Jar Gallery**, **Cistern**, and **Minotaur** demonstrate authored GM notes for treasure, a keyed encounter, and monster population. The **Cistern Encounter** room token is fixed and can carry its own session notes.
 - Reveal **Horn Passage** to see **Bronze Horn** above GM Notes. Move a Party or PC token onto the tile to see the trigger alert. **Close** dismisses the alert. Inspect and edit the trap to change its state.
 
 </details>
@@ -24,10 +25,10 @@ Drop pins at the turns as the party carries the spool. On the way back, let the 
 1. Use **Use this template** on GitHub and give the new repo a name.
 2. Edit `adventure.json`. Set a new adventure ID and title. Define each floor’s size, ingress, and tiles. Tile coordinates use `[left, top, width, height]`. Tiles sharing an edge connect automatically. Use `links` for stairs and other connections that cross a gap.
 3. Write a description for every tile. Store images in `images/` and reference them relative to the manifest. Give each room its own illustration and alt text. Set `corridorImage` for shared corridor art or add an image to a particular tile.
-4. Set starting entities in `entities` with their starting tile IDs. Set `fixed: true` for landmarks that stay put. A trap uses `type: "trap"`, an optional `trigger` string, and an optional `trapState` of `armed`, `disarmed`, or `sprung`.
+4. Set starting tokens in `entities` with their starting tile IDs. Use `party` and `monster` for movable tokens, and `room` for a fixed keyed location. Add a `gmNotes` string to a tile or token for prepared treasure, populations, and encounters. The display puts those notes above the editable session notes. Set `fixed: true` for landmarks that stay put. A trap uses `type: "trap"`, an optional `trigger` string, and an optional `trapState` of `armed`, `disarmed`, or `sprung`.
 5. To author secret routes, add entries to `secrets` with an `id`, a `name`, and a `path` of ordered tile IDs. Two endpoints define a door. Add initially unexplored corridor tiles between the endpoints for a passage. Update the title, introduction, and cover art in `index.html`.
 6. In **Settings → Pages**, publish from your default branch and the repository root. Open the published landing page and launch the display. Check the first reveal, one cross-floor link, and a room illustration.
 
-The display saves each session in your browser by manifest URL and adventure ID. Adventure descriptions and artwork are publicly served with the site. Keep GM-only material in your own notes if your players will have the site URL.
+The display saves each session in your browser by manifest URL and adventure ID. Adventure descriptions, artwork, and authored GM notes are publicly served with the site. Use session notes for details you want to keep out of the public manifest.
 
 The map, text, and illustrations in this example are original to the template, based on the ancient myth of Theseus, Ariadne, and the Minotaur.
