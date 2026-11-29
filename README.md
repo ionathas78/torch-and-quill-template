@@ -15,7 +15,7 @@ Drop pins at the turns as the party carries the spool. On the way back, let the 
 
 - In **Jar Walk**, long-press or right-click the explored tile and reveal the **Pivoting Jar Screen**. The hidden door opens onto the Oil Recess, which also has an ordinary entrance from the Oil Passage.
 - In the **Cistern**, reveal the **Cistern Drain** to uncover a hidden route to the Minotaur’s Chamber. The ordinary route through Horn Passage stays available. Even after exploring both ends, only the entrance used to reveal the secret appears as Fog.
-- The **Jar Gallery**, **Cistern**, and **Minotaur** demonstrate authored GM notes for treasure, a keyed encounter, and monster population. The **Cistern Encounter** room token is fixed and can carry its own session notes.
+- The **Jar Gallery**, **Cistern**, and **Minotaur** demonstrate authored GM notes for treasure, a keyed encounter, and monster population. The **Cistern Encounter** room token is fixed and can carry its own session notes. The Jar Gallery’s **Rings and Silver Seal** sticker has its own image and can be moved or removed when the party takes it.
 - Reveal **Horn Passage** to see **Bronze Horn** above GM Notes. Move a Party or PC token onto the tile to see the trigger alert. **Close** dismisses the alert. Inspect and edit the trap to change its state.
 
 </details>

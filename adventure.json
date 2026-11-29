@@ -308,6 +308,15 @@
       "gmNotes": "The prisoner has wedged a bronze cup under the ledge to catch drips. If the party calls out softly, the prisoner answers by tapping it twice.",
       "image": "./images/water.svg",
       "imageAlt": "A dark pool beside a stone ledge."
+    },
+    {
+      "id": "jar-treasure",
+      "name": "Rings and Silver Seal",
+      "type": "sticker",
+      "tile": "jars",
+      "description": "Three bronze rings and an engraved silver seal bundled in linen.",
+      "image": "./images/jar-treasure.webp",
+      "imageAlt": "Bronze rings and a silver seal resting on folded linen."
     }
   ],
   "secrets": [
