@@ -3,6 +3,16 @@
   "id": "ariadnes-thread",
   "title": "Ariadne’s Thread",
   "corridorImage": "./images/passage.svg",
+  "markerImages": {
+    "party": {
+      "image": "./images/gate.svg",
+      "imageAlt": "A red thread tied to the ring of an open bronze gate."
+    },
+    "monster": {
+      "image": "./images/fresco.svg",
+      "imageAlt": "An ancient fresco of an acrobat vaulting a bull."
+    }
+  },
   "floors": [
     {
       "id": "knossos",
@@ -276,7 +286,9 @@
       "type": "monster",
       "tile": "lair",
       "description": "The keeper of the maze. Play its intentions at the table.",
-      "gmNotes": "Population. One Minotaur lives here. It can be bargained with and asks for a way out of Knossos.\n\nIf the Bronze Horn sounds, it waits just inside the doorway to see who comes."
+      "gmNotes": "Population. One Minotaur lives here. It can be bargained with and asks for a way out of Knossos.\n\nIf the Bronze Horn sounds, it waits just inside the doorway to see who comes.",
+      "image": "./images/lair.svg",
+      "imageAlt": "A horned figure in the shadows of a stone chamber."
     },
     {
       "id": "bronze-horn",
@@ -293,7 +305,9 @@
       "type": "room",
       "tile": "water",
       "description": "A keyed location on the dry side of the cistern.",
-      "gmNotes": "The prisoner has wedged a bronze cup under the ledge to catch drips. If the party calls out softly, the prisoner answers by tapping it twice."
+      "gmNotes": "The prisoner has wedged a bronze cup under the ledge to catch drips. If the party calls out softly, the prisoner answers by tapping it twice.",
+      "image": "./images/water.svg",
+      "imageAlt": "A dark pool beside a stone ledge."
     }
   ],
   "secrets": [
