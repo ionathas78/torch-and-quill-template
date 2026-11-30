@@ -3,16 +3,6 @@
   "id": "ariadnes-thread",
   "title": "Ariadne’s Thread",
   "corridorImage": "./images/passage.svg",
-  "markerImages": {
-    "party": {
-      "image": "./images/gate.svg",
-      "imageAlt": "A red thread tied to the ring of an open bronze gate."
-    },
-    "monster": {
-      "image": "./images/fresco.svg",
-      "imageAlt": "An ancient fresco of an acrobat vaulting a bull."
-    }
-  },
   "floors": [
     {
       "id": "knossos",
@@ -278,7 +268,9 @@
       "type": "party",
       "tile": "gate",
       "description": "The explorers start at the open gate below Knossos.",
-      "gmNotes": "The party starts with Ariadne’s spindle. A pin at each turn can record the route back to the Bronze Gate."
+      "gmNotes": "The party starts with Ariadne’s spindle. A pin at each turn can record the route back to the Bronze Gate.",
+      "image": "./images/gate.svg",
+      "imageAlt": "A red thread tied to the ring of an open bronze gate."
     },
     {
       "id": "thread",
