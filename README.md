@@ -24,12 +24,73 @@ The upper floor has a 20% wandering-monster chance and a sample table. Right-cli
 
 ## Make an adventure
 
-1. Use **Use this template** on GitHub and give the new repo a name.
-2. Edit `adventure.json`. Set a new adventure ID and title. Define each floor’s size, ingress, and tiles. Tile coordinates use `[left, top, width, height]`. Tiles sharing an edge connect automatically. Use `links` for stairs and other connections that cross a gap.
-3. Write a description for every tile. Store images in `images/` and reference them relative to the manifest. Give each room its own illustration and alt text. Set `corridorImage` for shared corridor art or add an image to a particular tile.
-4. Set starting tokens in `entities` with their starting tile IDs. Use `party` and `monster` for movable tokens, and `room` for a fixed keyed location. Add a `gmNotes` string to a tile or token for prepared treasure, populations, and encounters. The display puts those notes above the editable session notes. Give a token its own `image` and `imageAlt` just as you would a tile, or define those fields once per type in the top-level `markerImages` object. Ariadne’s Thread includes shared Party and Monster art, plus individual images for the Minotaur and Cistern Encounter. Set `fixed: true` for landmarks that stay put. A trap uses `type: "trap"`, an optional `trigger` string, and an optional `trapState` of `armed`, `disarmed`, or `sprung`.
-5. To author secret routes, add entries to `secrets` with an `id`, a `name`, and a `path` of ordered tile IDs. Two endpoints define a door. Add initially unexplored corridor tiles between the endpoints for a passage. Update the title, introduction, and cover art in `index.html`.
-6. In **Settings → Pages**, publish from your default branch and the repository root. Open the published landing page and launch the display. Check the first reveal, one cross-floor link, and a room illustration.
+### 1. Start in the new repository
+
+Create the destination with **Use this template** if it does not exist yet. The steps below call the destination `my-dungeon`. Use the actual repository owner and name in the clone URL. The launcher expects **`adventure.json` at the repository root**, with relative artwork under `images/`.
+
+Use Node.js 22 or newer and Git for the constructor workflow. Clone the display beside the destination to get the constructors and their matching validator.
+
+```sh
+git clone https://github.com/OWNER/my-dungeon.git
+git clone https://github.com/ionathas78/torch-and-quill-display.git
+git -C torch-and-quill-display checkout --detach 8f10f8ad4571dac3fb83f9e06e5d48f1e1eace16
+cd my-dungeon
+```
+
+### 2. Generate and validate the manifest
+
+Save the following as `build-dungeon.mjs` in the destination repository root. This small worked example reuses the template’s gate and passage images. Edit it to match the requested adventure. Use a new title and adventure ID for a new dungeon, and keep IDs stable when revising that same dungeon.
+
+```js
+import { writeFile } from "node:fs/promises";
+import {
+  dungeon, floor, room, corridor, marker, toDungeonJSON
+} from "../torch-and-quill-display/tools/dungeon-builder.mjs";
+
+const gate = room("Gatehouse", [0, 0, 3, 2], {
+  description: "A bronze gate stands open on a stone courtyard.",
+  image: "./images/gate.svg",
+  imageAlt: "An open bronze gate"
+});
+const passage = corridor("East Passage", [3, 0, 2, 2], {
+  description: "A stone passage leads east from the gatehouse.",
+  image: "./images/passage.svg",
+  imageAlt: "A stone passage"
+});
+
+const draft = dungeon("Bronze Gate Watch", { id: "bronze-gate-watch" });
+draft.floors.push(floor("Ground Floor", [5, 2], {
+  ingress: gate,
+  tiles: [gate, passage]
+}));
+draft.entities.push(marker("party", "The Company", gate));
+
+// Validate before replacing the starter manifest.
+const json = toDungeonJSON(draft);
+await writeFile(new URL("./adventure.json", import.meta.url), json);
+```
+
+Run `node build-dungeon.mjs`. If validation fails, correct the source and run it again. The export checks the manifest structure, tile geometry, and references. Check that every local artwork file exists at the exact case-sensitive path given in the manifest.
+
+- **Layout.** Bounds use `[left, top, width, height]`. Tiles on the same floor connect when they share an edge. Give tile IDs adventure-wide uniqueness, each floor an explicit ingress, and each tile a description. Use `stairwell()` with `link(fromTile, destination)` for stairs between floors or `link()` for connections across gaps.
+- **Artwork.** Set `image` and `imageAlt` for each room. Image paths are relative to `adventure.json`. Set `corridorImage` for shared hallway art, or `markerImages` for shared token art by type.
+- **GM content.** Use `marker()` for starting tokens and type `room` for fixed keyed locations. Add `gmNotes` to tiles or tokens for prepared encounters, treasure, and other GM material. Use `trap()` for a trap marker with an optional `trigger` and `trapState`.
+- **Secrets and wandering encounters.** Add `secretRoute(name, [entry, exit])` to `draft.secrets` for a hidden door. Add initially unexplored corridor tiles between the endpoints for a hidden passage. Use `wandering(chance, [encounter(name, options)])` as the floor’s `wanderingMonsters` option. See the [complete constructor example and manifest reference](https://github.com/ionathas78/torch-and-quill-display/blob/8f10f8ad4571dac3fb83f9e06e5d48f1e1eace16/README.md#build-an-adventure-from-code).
+
+### 3. Commit, publish, and verify
+
+1. Update `index.html` with the new title, introduction, and cover image and alt text. Keep the **Open GM display** link and its script. The script builds the launcher URL from the location of the published `adventure.json`.
+2. Run `git remote -v` and check that `origin` points at the destination repository. Review the generated JSON and image files, then stage and publish from that checkout. Use an authorized branch and open a pull request if the destination requires one. The generator and sibling display checkout are authoring tools. The deployed site needs the manifest, landing page, and referenced assets.
+
+   ```sh
+   git add adventure.json index.html images/
+   git diff --cached --check
+   git commit -m "Publish the dungeon adventure"
+   git push -u origin HEAD
+   ```
+
+3. In the destination repository’s **Settings → Pages**, choose **Deploy from a branch**, select the branch with the published files and **/(root)**, then save. If Pages is already configured, check that the commit reached its publishing branch. Wait for a successful deployment and copy the published site URL from Pages. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+4. Open `adventure.json` under that site URL and confirm it returns the new manifest with the expected title and ID. Open the landing page, select **Open GM display**, and confirm the loaded dungeon title, ingress and first reveal, room artwork, and one stair link if the dungeon has multiple floors. Report the destination commit, published manifest URL, and any step you could not verify.
 
 The display saves each session in your browser by manifest URL and adventure ID. Adventure descriptions, artwork, and authored GM notes are publicly served with the site. Use session notes for details you want to keep out of the public manifest.
 
