@@ -2,6 +2,37 @@
   "version": 2,
   "id": "ariadnes-thread",
   "title": "Ariadne’s Thread",
+  "flags": {
+    "bronze_horn_sounded": false,
+    "prisoner_rescued": false,
+    "minotaur_bargain_struck": false
+  },
+  "opening": {
+    "title": "A Thread at the Bronze Gate",
+    "slides": [
+      {
+        "text": "Ariadne holds the bronze gate open with her heel. She knots a red cord to its ring and lays the spindle in your hands.",
+        "image": "./images/gate.svg",
+        "imageAlt": "Red thread tied to the ring of an open bronze gate."
+      },
+      {
+        "text": "“Someone is still down there,” she says. “The king’s guards will shut this gate at dusk. Keep hold of the thread. I’ll watch for you.”"
+      }
+    ]
+  },
+  "closing": {
+    "title": "At Dusk",
+    "slides": [
+      {
+        "text": "The red cord draws taut as you reach the Bronze Gate. Ariadne catches the spindle and holds the gate for the last of you.",
+        "image": "./images/gate.svg",
+        "imageAlt": "The open bronze gate where Ariadne tied the thread."
+      },
+      {
+        "text": "The last light slips off the hillside. Beyond the gate, Ariadne looks back down the passage. “Tell me who made it out.”"
+      }
+    ]
+  },
   "corridorImage": "./images/passage.svg",
   "floors": [
     {
@@ -206,7 +237,20 @@
           "description": "Drops fall into a black pool. A dry ledge skirts the water. Broad prints cross the ledge toward the far doorway, with one heel dragging through the mud.",
           "image": "./images/water.svg",
           "imageAlt": "A still black cistern beneath a round shaft of light",
-          "gmNotes": "Keyed encounter. The missing prisoner is crouched on the dry ledge. They will follow an escort, but ask the party to pause and listen before crossing the upper hall."
+          "gmNotes": "Keyed encounter. The missing prisoner is crouched on the dry ledge. They will follow an escort, but ask the party to pause and listen before crossing the upper hall.",
+          "flagActions": [
+            {
+              "flag": "prisoner_rescued",
+              "label": "Mark the prisoner rescued",
+              "activeLabel": "Mark the prisoner still on the ledge"
+            }
+          ],
+          "variants": [
+            {
+              "flag": "prisoner_rescued",
+              "description": "Drops fall into the black pool. The dry ledge is empty except for a bronze cup catching drips. A second set of footprints leads away beside your own."
+            }
+          ]
         },
         {
           "id": "narrow",
@@ -218,7 +262,14 @@
             2,
             2
           ],
-          "description": "Both walls are scored at the same height. Between the grooves, polished patches catch your light."
+          "description": "Both walls are scored at the same height. Between the grooves, polished patches catch your light.",
+          "flagActions": [
+            {
+              "flag": "bronze_horn_sounded",
+              "label": "Record that the Bronze Horn sounded",
+              "activeLabel": "Clear the Bronze Horn alarm"
+            }
+          ]
         },
         {
           "id": "lair",
@@ -232,7 +283,24 @@
           ],
           "description": "A broken bronze door lies across the floor. Behind it, someone has arranged a cup, a stool, and a blanket with almost tender care. A heavy shape shifts just beyond the light.",
           "image": "./images/lair.svg",
-          "imageAlt": "A horned silhouette watches from behind a fallen bronze door"
+          "imageAlt": "A horned silhouette watches from behind a fallen bronze door",
+          "flagActions": [
+            {
+              "flag": "minotaur_bargain_struck",
+              "label": "Record the bargain",
+              "activeLabel": "Clear the bargain"
+            }
+          ],
+          "variants": [
+            {
+              "flag": "bronze_horn_sounded",
+              "description": "The Bronze Horn’s note fades behind you. A horned figure stands just inside the doorway, watching to see who comes. A cup, stool, and blanket sit behind the fallen bronze door."
+            },
+            {
+              "flag": "minotaur_bargain_struck",
+              "description": "The Minotaur steps away from the doorway and lifts its blanket from the stool. “Go first,” it says. “I’ve never seen that gate from the other side.”"
+            }
+          ]
         },
         {
           "id": "cistern-drain",
@@ -286,7 +354,8 @@
       "type": "monster",
       "tile": "lair",
       "description": "The keeper of the maze. Play its intentions at the table.",
-      "gmNotes": "Population. One Minotaur lives here. It can be bargained with and asks for a way out of Knossos.\n\nIf the Bronze Horn sounds, it waits just inside the doorway to see who comes.",
+      "loot": "A small bronze key on a leather thong.",
+      "gmNotes": "Population. One Minotaur lives here. It can be bargained with and asks for a way out of Knossos.\n\nIf the Bronze Horn sounds, it waits just inside the doorway to see who comes. If the party offers passage and it accepts, use Record the bargain in the chamber’s location actions. Reserve Defeat Monster for a fight the party wins.",
       "image": "./images/lair.svg",
       "imageAlt": "A horned figure in the shadows of a stone chamber."
     },
@@ -297,7 +366,28 @@
       "tile": "narrow",
       "description": "A hidden bronze horn is rigged to sound through the lower galleries.",
       "trigger": "Crossing the polished threshold sounds the horn and warns the Minotaur.",
-      "trapState": "armed"
+      "trapState": "armed",
+      "disarmDC": "Spot the polished tread and wedge the striker before anyone crosses.",
+      "resolutionDC": "If someone steps on the tread, give a nearby character a chance to catch the striker.",
+      "effect": "The note races through the lower galleries. If it carries, use Record that the Bronze Horn sounded in Horn Passage. The Minotaur waits just inside its doorway."
+    },
+    {
+      "id": "cistern-rescue",
+      "name": "A Tap from the Ledge",
+      "type": "cutscene",
+      "tile": "water",
+      "description": "Play after the party finds the prisoner and offers an escort.",
+      "gmNotes": "Play this scene when the party earns the prisoner’s trust. After the scene, once they leave the ledge with an escort, use Mark the prisoner rescued in the Cistern’s location actions.",
+      "slides": [
+        {
+          "text": "Two taps answer from the dark. A hand closes around the bronze cup, and a voice asks, “Did Ariadne send you?”",
+          "image": "./images/water.svg",
+          "imageAlt": "A dark pool beside the prisoner’s dry ledge."
+        },
+        {
+          "text": "The prisoner sets the cup back beneath the drip and takes the offered hand. “Let me walk behind someone,” they say. “I know what it sounds like when he’s close.”"
+        }
+      ]
     },
     {
       "id": "cistern-key",
